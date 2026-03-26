@@ -1,0 +1,83 @@
+---
+// src/components/Simulator.astro
+---
+<section class="section" id="simulator">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-lg">
+          <div class="card-body p-4 p-md-5 text-center">
+            <h2 class="fw-bold mb-3">¡Ahora tú! Simula el Potencial</h2>
+            <p class="text-muted mb-4">Introduce una cantidad de papel (en kilogramos) para ver cuánta energía puede generar.</p>
+            
+            <form id="calc-form" class="row justify-content-center align-items-center g-3">
+              <div class="col-sm-6">
+                <label for="mass-input" class="visually-hidden">Masa de papel en KG</label>
+                <input type="number" id="mass-input" class="form-control form-control-lg" placeholder="Ej: 10" min="0" step="0.1" required>
+              </div>
+              <div class="col-sm-4">
+                <button type="submit" class="btn btn-primary btn-lg w-100">Calcular</button>
+              </div>
+            </form>
+
+            <div id="result-output" class="mt-4">
+              <!-- El resultado del cálculo aparecerá aquí -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('calc-form');
+  const input = document.getElementById('mass-input') as HTMLInputElement;
+  const output = document.getElementById('result-output');
+
+  // Constantes de conversión
+  const PCI_PAPEL = 16.5; // MJ/kg
+  const MJ_TO_KWH = 0.277778;
+  const KWH_PER_LED_HOUR = 0.010; // Consumo de una bombilla LED de 10W
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    if (!output) return;
+
+    const mass = parseFloat(input.value);
+
+    if (isNaN(mass) || mass < 0) {
+      output.innerHTML = `
+        <div class="alert alert-warning" role="alert">
+          Por favor, introduce un número válido y positivo.
+        </div>
+      `;
+      return;
+    }
+
+    if (mass === 0) {
+      output.innerHTML = `
+        <div class="alert alert-info" role="alert">
+          Cero kilogramos generan cero energía, ¡pero es un buen comienzo para pensar en el reciclaje!
+        </div>
+      `;
+      return;
+    }
+
+    const energyMJ = mass * PCI_PAPEL;
+    const energyKWh = energyMJ * MJ_TO_KWH;
+    const hoursLED = energyKWh / KWH_PER_LED_HOUR;
+
+    output.innerHTML = `
+      <div class="alert alert-success fs-5" role="alert">
+        <h4 class="alert-heading">¡Resultado Espectacular!</h4>
+        <p>Con <strong>${mass.toFixed(2)} kg</strong> de papel, se generan <strong>${energyMJ.toFixed(2)} MJ</strong> de energía.</p>
+        <hr>
+        <p class="mb-0">
+          Eso es suficiente para mantener una bombilla LED encendida durante aproximadamente <strong>${hoursLED.toLocaleString('es-ES', { maximumFractionDigits: 0 })} horas</strong>.
+        </p>
+      </div>
+    `;
+  });
+</script>

@@ -1,0 +1,43 @@
+---
+// src/components/BottomNav.astro
+import type { HTMLAttributes } from 'astro/types';
+
+// Definimos la "forma" que tendrá cada objeto de enlace de navegación
+export interface NavLink {
+	href: string;
+	label: string;
+	icon: string;
+}
+
+interface Props {
+	links: NavLink[];
+	activeLabel: string; // Usaremos el 'label' para determinar cuál es el enlace activo
+}
+
+const { links, activeLabel } = Astro.props;
+---
+
+<nav class="fixed bottom-0 left-0 right-0 z-20 border-t border-slate-200 bg-white/95 px-4 pb-6 pt-2 backdrop-blur-lg dark:border-slate-800 dark:bg-background-dark/95">
+	<div class="mx-auto flex max-w-md items-center justify-between">
+		{links.map(link => {
+			const isActive = link.label === activeLabel;
+			return (
+				<a
+					href={link.href}
+					class:list={[
+						"flex flex-1 flex-col items-center justify-center gap-1 transition-colors",
+						isActive ? "text-primary" : "text-slate-500 hover:text-primary",
+					]}
+				>
+					<span
+						class="material-symbols-outlined"
+						style={isActive ? "font-variation-settings: 'FILL' 1" : ""}
+					>
+						{link.icon}
+					</span>
+					<p class="text-[10px] font-bold uppercase tracking-tighter">{link.label}</p>
+				</a>
+			)
+		})}
+	</div>
+</nav>

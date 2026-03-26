@@ -1,0 +1,234 @@
+---
+// src/pages/fase3.astro
+import Layout from '../layouts/Layout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { ConversionControl } from '../components/ConversionControl';
+import { StatsDisplay } from '../components/StatsDisplay';
+import { ReactorDisplay } from '../components/ReactorDisplay';
+import { FinalResults } from '../components/FinalResults'; // Importamos los resultados
+import type { NavLink } from '../components/Sidebar.astro';
+
+const sidebarLinks: NavLink[] = [
+    { href: "/fase1", label: "Recolección", icon: "inventory" },
+    { href: "/fase2-preparacion", label: "Preparación", icon: "precision_manufacturing" },
+    { href: "/fase3", label: "Conversión", icon: "local_fire_department" },
+    { href: "/fase4", label: "Impacto", icon: "monitoring" },
+];
+---
+
+<Layout title="Fase 3: Núcleo de Conversión e Impacto">
+
+    <!-- VERSIÓN MOBILE -->
+    <div class="flex flex-col lg:hidden min-h-screen bg-slate-950">
+        <main class="flex-1 overflow-y-auto pb-64 p-4 space-y-6">
+            <div class="text-center py-4">
+                <h1 class="text-2xl font-black text-white uppercase italic">Conversión</h1>
+                <p class="text-primary font-bold text-[10px] uppercase tracking-widest">Núcleo de Reacción Termoquímica</p>
+            </div>
+
+            <!-- Reactor Display -->
+            <div class="relative aspect-video rounded-[2.5rem] overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-900 shadow-2xl">
+                <ReactorDisplay client:load />
+            </div>
+
+            <!-- Controles de Conversión -->
+            <ConversionControl client:load />
+
+            <!-- Monitor de Sistemas -->
+            <div class="bg-black/50 border border-white/5 p-6 rounded-3xl">
+                <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4 italic">Monitor de Sistemas</h4>
+                <div id="log-mensajes" class="space-y-2 font-mono text-[9px] max-h-32 overflow-y-auto pr-2">
+                    <p class="text-primary opacity-50">[SYS] Esperando ignición...</p>
+                </div>
+                
+                <!-- BOTÓN INICIAR CONVERSIÓN -->
+                <button id="btn-iniciar-conversion" class="w-full bg-primary text-slate-950 font-black py-4 rounded-xl flex items-center justify-center gap-3 uppercase text-xs mt-4 hover:scale-105 transition-all">
+                    INICIAR CONVERSIÓN <span class="material-symbols-outlined">play_arrow</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Drawer para Reporte Final -->
+        <div id="mobile-drawer" class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-primary/20 transition-transform duration-500 translate-y-full">
+            <div class="drawer-handle w-full h-16 flex flex-col items-center justify-center cursor-pointer group" id="drawer-toggle">
+                <div class="w-12 h-1 bg-slate-400 group-hover:bg-primary/50 rounded-full mb-1 transition-colors"></div>
+                <span class="text-[8px] font-black uppercase tracking-[0.3em] text-slate-500 group-hover:text-primary transition-colors">Ver Reporte Final</span>
+            </div>
+            <div class="px-4 pb-8 overflow-y-auto max-h-[70vh]" id="drawer-content">
+                <FinalResults client:load />
+                <div class="mt-6 text-center">
+                    <button onclick="window.print()" class="px-6 py-3 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-colors">
+                        Descargar Certificado
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VERSIÓN DESKTOP -->
+    <div class="hidden lg:flex h-screen w-full bg-slate-950">
+        <Sidebar links={sidebarLinks} activeLabel="Conversión" pageTitle="Conversión e Impacto" />
+        
+        <main class="flex-1 flex flex-col overflow-y-auto custom-scrollbar bg-slate-950">
+            <!-- SECCIÓN 1: EL REACTOR (OPERACIÓN) -->
+            <section id="seccion-reactor" class="min-h-screen flex flex-col p-8">
+                <header class="h-16 flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-2xl font-black text-white uppercase italic">Núcleo de Reacción</h2>
+                        <p class="text-[10px] text-slate-500 font-black uppercase tracking-[0.3em]">Transformación Termoquímica Activa</p>
+                    </div>
+                </header>
+
+                <div class="grid grid-cols-12 gap-8 flex-1">
+                    <div class="col-span-8 bg-slate-900/40 rounded-[3rem] border-4 border-slate-900 relative overflow-hidden shadow-2xl">
+                        <ReactorDisplay client:load />
+                    </div>
+                    
+                    <div class="col-span-4 flex flex-col gap-6">
+                        <ConversionControl client:load />
+                        
+                        <div class="bg-black/50 border border-white/5 p-6 rounded-3xl flex-1 flex flex-col">
+                            <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4 italic">Monitor de Sistemas</h4>
+                            <div id="log-mensajes" class="space-y-2 font-mono text-[9px] flex-1 overflow-y-auto pr-2">
+                                <p class="text-primary opacity-50">[SYS] Esperando ignición...</p>
+                            </div>
+                            
+                            <!-- BOTÓN 1: INICIAR -->
+                            <button id="btn-iniciar-conversion" class="w-full bg-primary text-slate-950 font-black py-4 rounded-xl flex items-center justify-center gap-3 uppercase text-xs mt-4 hover:scale-105 transition-all">
+                                INICIAR CONVERSIÓN <span class="material-symbols-outlined">play_arrow</span>
+                            </button>
+
+                            <!-- BOTÓN 2: REVELAR REPORTE (Deshabilitado al inicio) -->
+                            <button id="btn-revelar-reporte" disabled class="hidden mt-2 w-full bg-white text-slate-950 font-black py-4 rounded-xl flex items-center justify-center gap-3 uppercase text-xs opacity-0 transition-all">
+                                VER REPORTE DE IMPACTO <span class="material-symbols-outlined">expand_more</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: EL REPORTE (IMPACTO) - Oculto por defecto -->
+            <section id="seccion-reporte" class="hidden opacity-0 min-h-screen p-8 border-t border-white/10 bg-gradient-to-b from-slate-950 to-black">
+                <div class="max-w-6xl mx-auto space-y-12 py-10">
+                    <div class="text-center">
+                        <h2 class="text-5xl font-black text-white uppercase tracking-tighter italic">Análisis de Bio-Impacto</h2>
+                        <p class="text-primary font-bold tracking-[0.4em] uppercase text-xs mt-2">Misión Finalizada con Éxito</p>
+                    </div>
+
+                    <FinalResults client:load />
+                    
+                    <div class="flex justify-center">
+                         <button onclick="window.print()" class="px-8 py-4 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white/5 transition-colors">
+                            Descargar Certificado de Energía Limpia
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</Layout>
+
+<script client:load is:inline>
+    import { useSimulatorStore, REACTOR_DATA } from '../store/useSimulatorStore';
+
+    console.log('Script inline de Fase 3 cargado');
+
+    const initFase3Unificada = () => {
+        console.log('Script de Fase 3 inicializado');
+
+        const btnIniciar = document.querySelector('#btn-iniciar-conversion');
+        const btnRevelar = document.querySelector('#btn-revelar-reporte');
+        const log = document.querySelector('#log-mensajes');
+        const seccionReporte = document.querySelector('#seccion-reporte');
+        const mobileDrawer = document.querySelector('#mobile-drawer');
+        const drawerToggle = document.querySelector('#drawer-toggle');
+        const drawerHandleText = drawerToggle?.querySelector('span');
+
+        console.log('Elementos encontrados:', { btnIniciar, log, seccionReporte, mobileDrawer });
+
+        if (!btnIniciar) {
+            console.error('ERROR: Botón de iniciar conversión no encontrado');
+            return;
+        }
+
+        console.log('Botón encontrado, agregando event listener');
+
+        let isDrawerOpen = false;
+
+        const escribirLog = (msj, delay, color = "text-primary") => {
+            setTimeout(() => {
+                if (log) {
+                    const p = document.createElement('p');
+                    p.className = `${color} flex items-center gap-2 animate-in slide-in-from-left-2 duration-300`;
+                    p.innerHTML = `<span class="size-1 bg-current rounded-full"></span> [OK] ${msj}`;
+                    log.appendChild(p);
+                    log.scrollTop = log.scrollHeight;
+                }
+            }, delay);
+        };
+
+        btnIniciar.addEventListener('click', () => {
+            console.log('Botón Iniciar Conversión clickeado');
+
+            const state = useSimulatorStore.getState();
+            console.log('Estado actual:', state);
+
+            const reactor = REACTOR_DATA[state.metodoConversion];
+            console.log('Reactor seleccionado:', reactor);
+
+            // Iniciar conversión
+            useSimulatorStore.setState({ isConverting: true });
+
+            btnIniciar.disabled = true;
+            btnIniciar.classList.add('opacity-50', 'grayscale');
+            btnIniciar.innerHTML = `<span class="animate-spin material-symbols-outlined">sync</span> PROCESANDO...`;
+
+            // Secuencia Inmersiva
+            escribirLog(`Activando ${reactor.nombre}...`, 500);
+            escribirLog("Sincronizando flujos de biomasa...", 1200);
+
+            if (state.pureza < 60) {
+                escribirLog("CRÍTICO: Baja pureza detectada. Activando post-quemadores...", 2000, "text-orange-500");
+            }
+
+            escribirLog("Extrayendo gas de síntesis...", 3000);
+            escribirLog("Estabilizando red eléctrica...", 4000);
+
+            // Mostrar reporte
+            setTimeout(() => {
+                // Finalizar conversión
+                useSimulatorStore.setState({ isConverting: false, conversionCompleta: true });
+
+                btnIniciar.innerHTML = `CONVERSIÓN FINALIZADA <span class="material-symbols-outlined">verified</span>`;
+                btnIniciar.classList.replace('bg-primary', 'bg-green-600');
+                btnIniciar.classList.remove('opacity-50', 'grayscale');
+
+                // Mostrar reporte - desktop o mobile
+                if (seccionReporte) {
+                    // Desktop version
+                    seccionReporte.classList.remove('hidden');
+                    setTimeout(() => {
+                        seccionReporte.classList.add('opacity-100');
+                        seccionReporte.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                } else if (mobileDrawer) {
+                    // Mobile version - abrir drawer automáticamente
+                    mobileDrawer.style.transform = 'translateY(0)';
+                    isDrawerOpen = true;
+                    if (drawerHandleText) {
+                        drawerHandleText.textContent = 'Cerrar Reporte';
+                    }
+                }
+            }, 5000);
+        });
+
+        // Funcionalidad del drawer para mobile
+        if (drawerToggle && mobileDrawer) {
+            drawerToggle.addEventListener('click', () => {
+                isDrawerOpen = !isDrawerOpen;
+                mobileDrawer.style.transform = isDrawerOpen ? 'translateY(0)' : 'translateY(100%)';
+                if (drawerHandleText) {
+                    drawerHandleText.textContent = isDrawerOpen ? 'Cerrar Reporte' : 'Ver Reporte Final';
+                }
+            });
+        }

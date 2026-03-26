@@ -1,0 +1,153 @@
+---
+// src/pages/fase1.astro
+import Layout from '../layouts/Layout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { WasteSelector } from '../components/WasteSelector';
+import { StatsDisplay } from '../components/StatsDisplay';
+import { Stepper } from '../components/Stepper';
+import { BiomassContainer } from '../components/BiomassContainer';
+import type { NavLink } from '../components/Sidebar.astro';
+
+const sidebarLinks: NavLink[] = [
+    { href: "/fase1", label: "Recolección", icon: "inventory" },
+    { href: "/fase2-preparacion", label: "Preparación", icon: "precision_manufacturing" },
+    { href: "/fase3", label: "Conversión", icon: "local_fire_department" },
+    { href: "/fase4", label: "Impacto", icon: "monitoring" },
+];
+---
+<Layout title="Fase 1: Recolección de Recursos">
+    <div class="lg:hidden">
+        <Stepper currentStep={1} client:load />
+    </div>
+
+    <div class="flex flex-col lg:hidden min-h-screen bg-slate-950">
+        <main class="flex-1 overflow-y-auto pb-64 p-4">
+            <div class="text-center py-4">
+                <h1 class="text-2xl font-black uppercase text-white italic">Recolección</h1>
+                <p class="text-slate-500 font-bold text-[10px] uppercase tracking-widest">Suministro de materia prima</p>
+            </div>
+            <!-- Silo: 40% de la pantalla, min-height fijo -->
+            <div class="h-[40vh] min-h-[300px] mb-6">
+                 <BiomassContainer client:load />
+            </div>
+            <!-- Selector de materiales -->
+            <WasteSelector client:load />
+        </main>
+
+        <!-- Indicador flotante para abrir drawer -->
+        <div id="stats-indicator" class="fixed bottom-4 right-4 z-30 bg-primary/90 backdrop-blur-sm rounded-full p-3 shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+            <span class="material-symbols-outlined text-slate-900 text-sm">monitoring</span>
+        </div>
+
+        <!-- Drawer: Panel deslizable para Stats -->
+        <div id="mobile-drawer" class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-xl border-t border-primary/20 transition-transform duration-500 translate-y-full">
+            <div class="drawer-handle w-full h-16 flex flex-col items-center justify-center cursor-pointer group" id="drawer-toggle">
+                <div class="w-12 h-1 bg-slate-400 group-hover:bg-primary/50 rounded-full mb-1 transition-colors"></div>
+                <span class="text-[8px] font-black uppercase tracking-[0.3em] text-slate-500 group-hover:text-primary transition-colors">Ver Estadísticas</span>
+            </div>
+            <div class="px-4 pb-8 overflow-y-auto max-h-[70vh]" id="drawer-content">
+                <StatsDisplay phase={1} client:load />
+                <button id="mobile-next-btn" class="mt-6 w-full bg-primary text-slate-900 font-black py-4 rounded-xl flex items-center justify-center gap-3 uppercase tracking-widest text-xs disabled:opacity-20 transition-all">
+                    Procesar Lote <span class="material-symbols-outlined font-black">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden lg:flex h-screen w-full bg-slate-950">
+        <Sidebar links={sidebarLinks} activeLabel="Recolección" pageTitle="Fase 1: Recolección" />
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <header class="h-20 border-b border-white/5 px-8 flex items-center justify-between bg-slate-900/50 backdrop-blur-md">
+                <div>
+                    <h2 class="text-xl font-black text-white uppercase italic">Inventario de Biomasa</h2>
+                    <p class="text-[10px] text-slate-500 font-black uppercase tracking-[0.3em]">Carga de recursos para análisis térmico</p>
+                </div>
+            </header>
+
+            <div class="flex-1 p-8 overflow-hidden">
+                <div class="grid grid-cols-12 gap-8 h-full max-w-7xl mx-auto">
+                    <div class="col-span-4 bg-slate-900/50 rounded-[3rem] border border-white/10 overflow-hidden relative shadow-2xl">
+                         <BiomassContainer client:load />
+                    </div>
+                    <div class="col-span-4 overflow-y-auto pr-2 custom-scrollbar">
+                        <WasteSelector client:load />
+                    </div>
+                    <div class="col-span-4 flex flex-col">
+                        <div class="bg-slate-900 border border-primary/20 rounded-[3rem] p-8 flex-1 flex flex-col justify-between">
+                            <StatsDisplay phase={1} client:load />
+                            <button id="desktop-next-btn" class="w-full bg-primary text-slate-950 font-black py-6 rounded-2xl flex items-center justify-center gap-3 shadow-xl shadow-primary/20 uppercase tracking-[0.2em] text-xs hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-10">
+                                Iniciar Procesamiento <span class="material-symbols-outlined font-black">precision_manufacturing</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</Layout>
+
+<script>
+    import { useSimulatorStore } from '../store/useSimulatorStore';
+    import { navigate } from 'astro:transitions/client';
+
+    const setupNavigation = () => {
+        const nextBtns = document.querySelectorAll('#mobile-next-btn, #desktop-next-btn');
+        const statsIndicator = document.getElementById('stats-indicator');
+        
+        const updateButtons = (state: any) => {
+            const hasMasa = state.masaTotal > 0;
+            nextBtns.forEach(btn => {
+                const b = btn as HTMLButtonElement;
+                b.disabled = !hasMasa;
+                b.style.opacity = hasMasa ? "1" : "0.2";
+            });
+
+            // Mostrar/ocultar indicador flotante cuando hay datos
+            if (statsIndicator) {
+                if (hasMasa) {
+                    statsIndicator.classList.remove('opacity-0', 'pointer-events-none');
+                    statsIndicator.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    statsIndicator.classList.remove('opacity-100', 'pointer-events-auto');
+                    statsIndicator.classList.add('opacity-0', 'pointer-events-none');
+                }
+            }
+        };
+
+        useSimulatorStore.subscribe(updateButtons);
+        updateButtons(useSimulatorStore.getState());
+
+        nextBtns.forEach(btn => {
+            btn.addEventListener('click', () => navigate('/fase2-preparacion'));
+        });
+
+        // Drawer functionality for mobile
+        const drawerToggle = document.getElementById('drawer-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const drawerHandleText = drawerToggle?.querySelector('span');
+        let isDrawerOpen = false;
+        
+        const toggleDrawer = () => {
+            isDrawerOpen = !isDrawerOpen;
+            mobileDrawer.style.transform = isDrawerOpen ? 'translateY(0)' : 'translateY(100%)';
+            if (drawerHandleText) {
+                drawerHandleText.textContent = isDrawerOpen ? 'Cerrar Panel' : 'Ver Estadísticas';
+            }
+        };
+        
+        if (drawerToggle && mobileDrawer) {
+            drawerToggle.addEventListener('click', toggleDrawer);
+        }
+
+        // Hacer click en el indicador flotante para abrir drawer
+        if (statsIndicator) {
+            statsIndicator.addEventListener('click', () => {
+                if (!isDrawerOpen) {
+                    toggleDrawer();
+                }
+            });
+        }
+    };
+
+    document.addEventListener('astro:page-load', setupNavigation);
+</script>

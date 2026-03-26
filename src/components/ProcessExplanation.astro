@@ -1,0 +1,63 @@
+---
+// src/components/ProcessExplanation.astro
+---
+<section class="section bg-light-gray">
+  <div class="container">
+    <div class="row text-center mb-5">
+      <div class="col-lg-8 mx-auto">
+        <h2 class="fw-bold">El Viaje de la Transformación</h2>
+        <p class="text-muted">Convertir papel en energía es un proceso fascinante. Aquí te lo mostramos en cuatro pasos clave.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <!-- Step 1 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-box-seam text-primary" viewBox="0 0 16 16"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5l2.405 2.404L8 2.56l3.75 3.344L14.154 3.5zM15 4.239l-6-3.333L3 4.239V13.5a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 15 13.5zM8.5 14.5V9.5a.5.5 0 0 0-1 0V14.5H3.5a.5.5 0 0 1-.5-.5V5.38l4-2.222 4 2.222V13a.5.5 0 0 1-.5.5z"/></svg>
+            </div>
+            <h5 class="card-title fw-bold">1. Recolección</h5>
+            <p class="card-text">Todo comienza con la recolección y clasificación de papel y cartón que ya no se necesitan.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-bricks text-primary" viewBox="0 0 16 16"><path d="M7.012 1.554a1.5 1.5 0 0 1 1.976 0l3.429 2.116a1.5 1.5 0 0 1 .583 1.216V13.5a1.5 1.5 0 0 1-1.5 1.5H4.5a1.5 1.5 0 0 1-1.5-1.5V4.886a1.5 1.5 0 0 1 .583-1.216zM8.5 5.5a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm-2.5 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm5 0a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm-2.5 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm-2.5 2a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zm5 0a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0z"/></svg>
+            </div>
+            <h5 class="card-title fw-bold">2. Procesamiento</h5>
+            <p class="card-text">El material se tritura y compacta a alta presión para crear "pellets" o briquetas de alta densidad.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-fire text-primary" viewBox="0 0 16 16"><path d="M8 16c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6m0-1c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5"/><path d="M6.646 7.354a.5.5 0 0 1 .708 0l1 1a.5.5 0 0 1-.708.708L7 8.707zM8 4a.5.5 0 0 1 .5.5v2.5a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4m-4.599 4.099a.5.5 0 0 1 .707 0l1 1a.5.5 0 0 1-.707.707l-1-1a.5.5 0 0 1 0-.707m9.198 0a.5.5 0 0 1 0 .707l-1 1a.5.5 0 0 1-.707-.707l1-1a.5.5 0 0 1 .707 0m-5.099 3.599a.5.5 0 0 1 .707 0l1 1a.5.5 0 0 1-.707.707l-1-1a.5.5 0 0 1 0-.707"/></svg>
+            </div>
+            <h5 class="card-title fw-bold">3. Combustión</h5>
+            <p class="card-text">Los pellets se queman en una caldera para calentar agua, generando vapor a muy alta presión.</p>
+          </div>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 text-center p-4 border-0 shadow-sm">
+          <div class="card-body">
+            <div class="mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-lightning-charge text-primary" viewBox="0 0 16 16"><path d="M11.251.068a.5.5 0 0 1 .227.58L9.677 6.5H13a.5.5 0 0 1 .364.843l-8 8.5a.5.5 0 0 1-.842-.49L6.323 9.5H3a.5.5 0 0 1-.364-.843l8-8.5a.5.5 0 0 1 .615-.09zM4.14 8.5H7.5a.5.5 0 0 1 .478.647L6.11 13.59l5.732-6.09H8.5a.5.5 0 0 1-.478-.647L9.89 2.41z"/></svg>
+            </div>
+            <h5 class="card-title fw-bold">4. Generación</h5>
+            <p class="card-text">El vapor a alta presión impulsa una turbina conectada a un generador, produciendo electricidad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

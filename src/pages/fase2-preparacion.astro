@@ -1,0 +1,245 @@
+---
+// src/pages/fase2-preparacion.astro
+import Layout from '../layouts/Layout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { Stepper } from '../components/Stepper';
+import { StatsDisplay } from '../components/StatsDisplay';
+import { GrindingControl } from '../components/GrindingControl';
+import { DryingControl } from '../components/DryingControl';
+import { DryingIcon } from '../components/DryingIcon';
+import { SteamEffect } from '../components/SteamEffect';
+import type { NavLink } from '../components/Sidebar.astro';
+
+const sidebarLinks: NavLink[] = [
+    { href: "/fase1", label: "Recolección", icon: "inventory" },
+    { href: "/fase2-preparacion", label: "Preparación", icon: "precision_manufacturing" },
+    { href: "/fase3", label: "Conversión", icon: "local_fire_department" },
+    { href: "/fase4", label: "Impacto", icon: "monitoring" },
+];
+---
+
+<Layout title="Fase 2: Preparación Integral">
+    <div class="lg:hidden">
+        <Stepper currentStep={2} client:load />
+    </div>
+
+    <div class="flex flex-col lg:hidden min-h-screen bg-white dark:bg-slate-950 transition-colors duration-500">
+        <main class="flex-1 overflow-y-auto pb-64 p-4 space-y-6">
+            <div class="text-center py-4">
+                <h1 class="text-2xl font-black text-slate-900 dark:text-white italic uppercase">Acondicionamiento</h1>
+                <p class="text-primary font-bold text-[10px] uppercase tracking-widest">Optimización Física y Térmica</p>
+            </div>
+
+            <div class="relative aspect-video rounded-[2.5rem] overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-900 shadow-2xl">
+                <SteamEffect client:load />
+                <div class="absolute inset-0 flex items-center justify-center gap-10 bg-white/40 dark:bg-black/40 backdrop-blur-sm">
+                    <span class="material-symbols-outlined text-primary text-5xl animate-spin-slow">settings</span>
+                    <span class="material-symbols-outlined text-orange-500 text-5xl animate-pulse">thermostat</span>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <GrindingControl client:load />
+                <DryingControl client:load />
+            </div>
+
+            <div class="px-4 pb-4">
+                <a 
+                    id="next-phase-button-mobile"
+                    href="/fase3" 
+                    class="mt-4 w-full bg-primary text-slate-900 font-black py-5 rounded-2xl flex items-center justify-center gap-3 uppercase tracking-widest text-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-primary/20 pointer-events-none opacity-50"
+                >
+                    Ir a Conversión <span class="material-symbols-outlined font-black">bolt</span>
+                </a>
+            </div>
+        </main>
+
+        <!-- Indicador flotante para abrir drawer -->
+        <div id="stats-indicator" class="fixed bottom-4 right-4 z-30 bg-primary/90 backdrop-blur-sm rounded-full p-3 shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+            <span class="material-symbols-outlined text-slate-900 text-sm">monitoring</span>
+        </div>
+
+        <!-- Drawer: Panel deslizable para Stats -->
+        <div id="mobile-drawer" class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200 dark:border-primary/20 transition-transform duration-500 translate-y-full">
+            <div class="drawer-handle w-full h-[60px] flex flex-col items-center justify-center cursor-pointer group" id="drawer-toggle">
+                <div class="w-12 h-1 bg-slate-400 dark:bg-slate-600 group-hover:bg-primary/50 rounded-full mb-1 transition-colors"></div>
+                <span class="text-[8px] font-black uppercase tracking-[0.3em] text-slate-500 group-hover:text-primary transition-colors">Ver Estadísticas</span>
+            </div>
+            <div class="px-4 pb-8 overflow-y-auto max-h-[70vh]" id="drawer-content">
+                <StatsDisplay phase={2} client:load />
+                <a 
+                    id="next-phase-button-mobile"
+                    href="/fase3" 
+                    class="mt-6 w-full bg-primary text-slate-900 font-black py-5 rounded-2xl flex items-center justify-center gap-3 uppercase tracking-widest text-xs transition-all pointer-events-none opacity-50"
+                >
+                    Ir a Conversión <span class="material-symbols-outlined font-black">bolt</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden lg:flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-500">
+        <Sidebar links={sidebarLinks} activeLabel="Preparación" pageTitle="Fase 2: Preparación" />
+        
+        <main class="flex-1 flex flex-col h-screen">
+            <header class="h-20 border-b border-slate-200 dark:border-white/5 flex items-center justify-between px-8 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md">
+                <div>
+                    <h2 class="text-xl font-black text-slate-900 dark:text-white uppercase italic tracking-tighter">Planta de Acondicionamiento</h2>
+                    <p class="text-[10px] text-slate-500 font-black uppercase tracking-[0.3em]">Sincronización de variables físicas</p>
+                </div>
+            </header>
+            
+            <div class="flex-1 p-6 grid grid-cols-12 gap-6 overflow-hidden">
+                <div class="col-span-7 flex flex-col gap-6">
+                    <div class="relative flex-1 bg-slate-100 dark:bg-black rounded-[3.5rem] overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl group">
+                        <SteamEffect client:load />
+                        <div class="relative z-30 h-full flex flex-col items-center justify-center space-y-12">
+                            <div class="flex items-center gap-16">
+                                <div class="text-center space-y-3">
+                                    <div class="size-28 rounded-[2rem] bg-primary/10 border border-primary/30 flex items-center justify-center backdrop-blur-xl">
+                                        <span class="material-symbols-outlined text-6xl text-primary animate-spin-slow">settings</span>
+                                    </div>
+                                    <p class="text-[10px] font-black text-primary uppercase tracking-widest">Molienda Activa</p>
+                                </div>
+                                <div class="text-center space-y-3">
+                                    <DryingIcon client:load />
+                                    <p class="text-[10px] font-black text-orange-500 uppercase tracking-widest">Secado Térmico</p>
+                                </div>
+                            </div>
+                            <h3 class="text-slate-900 dark:text-white text-4xl font-black uppercase italic tracking-tighter">Procesamiento en Lote</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-slate-900/50 p-8 rounded-[3rem] border border-slate-200 dark:border-white/5 shadow-inner">
+                        <StatsDisplay phase={2} client:load />
+                    </div>
+                </div>
+                
+                <div class="col-span-5 flex flex-col gap-6 overflow-y-auto pr-2 custom-scrollbar">
+                    <div class="bg-white dark:bg-slate-900/80 p-8 rounded-[3rem] border border-slate-200 dark:border-white/5 shadow-xl space-y-8">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary">precision_manufacturing</span>
+                            <h4 class="text-sm font-black text-slate-900 dark:text-white uppercase italic">Ajuste de Granulometría</h4>
+                        </div>
+                        <GrindingControl client:load />
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900/80 p-8 rounded-[3rem] border border-slate-200 dark:border-white/5 shadow-xl space-y-8">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-orange-500">thermostat</span>
+                            <h4 class="text-sm font-black text-slate-900 dark:text-white uppercase italic">Cámara Deshumidificadora</h4>
+                        </div>
+                        <DryingControl client:load />
+                    </div>
+
+                    <div class="pt-4">
+                        <a 
+                            id="next-phase-button-desktop"
+                            href="/fase3" 
+                            class="w-full bg-primary text-slate-950 font-black py-7 rounded-[2rem] flex items-center justify-center gap-4 shadow-2xl shadow-primary/30 uppercase tracking-[0.2em] text-xs hover:scale-[1.02] transition-all group pointer-events-none opacity-50"
+                        >
+                            Iniciar Combustión 
+                            <span class="material-symbols-outlined font-black group-hover:translate-x-2 transition-transform">local_fire_department</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</Layout>
+
+<script>
+    import { navigate } from 'astro:transitions/client';
+    import { useSimulatorStore } from '../store/useSimulatorStore';
+
+    const setupButton = () => {
+        const buttons = document.querySelectorAll('#next-phase-button-mobile, #next-phase-button-desktop');
+        const statsIndicator = document.getElementById('stats-indicator');
+        
+        if (buttons.length === 0) return;
+
+        const updateButtonsState = (isComplete: boolean) => {
+            console.log('updateButtonsState called, isComplete:', isComplete);
+            buttons.forEach(btn => {
+                const button = btn as HTMLAnchorElement;
+                button.classList.toggle('opacity-50', !isComplete);
+                button.classList.toggle('pointer-events-none', !isComplete);
+                button.setAttribute('aria-disabled', String(!isComplete));
+            });
+
+            // Mostrar/ocultar indicador flotante cuando hay datos
+            console.log('statsIndicator element:', statsIndicator);
+            if (statsIndicator) {
+                if (isComplete) {
+                    console.log('Showing stats indicator');
+                    statsIndicator.classList.remove('opacity-0', 'pointer-events-none');
+                    statsIndicator.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    console.log('Hiding stats indicator');
+                    statsIndicator.classList.remove('opacity-100', 'pointer-events-auto');
+                    statsIndicator.classList.add('opacity-0', 'pointer-events-none');
+                }
+            }
+        };
+
+        const isSetupComplete = (state: any) => {
+            return !!state.hasSelectedGranulometria && !!state.hasSelectedTemperatura && !!state.hasSelectedTiempo;
+        };
+
+        useSimulatorStore.subscribe((state) => {
+            updateButtonsState(isSetupComplete(state));
+        });
+
+        updateButtonsState(isSetupComplete(useSimulatorStore.getState()));
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (!isSetupComplete(useSimulatorStore.getState())) {
+                    e.preventDefault();
+                    return;
+                }
+                // Allow normal navigation for anchor elements
+            });
+        });
+
+        // Drawer functionality
+        const drawerToggle = document.getElementById('drawer-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const drawerHandleText = drawerToggle?.querySelector('span');
+        let isDrawerOpen = false;
+        const drawerClassOpen = 'translate-y-0';
+        const drawerClassClosed = 'translate-y-full';
+
+        const setDrawerState = (open: boolean) => {
+            isDrawerOpen = open;
+            if (!mobileDrawer) return;
+            mobileDrawer.classList.toggle(drawerClassClosed, !open);
+            mobileDrawer.classList.toggle(drawerClassOpen, open);
+            if (drawerHandleText) {
+                drawerHandleText.textContent = open ? 'Cerrar Panel' : 'Ver Estadísticas';
+            }
+        };
+
+        const toggleDrawer = () => setDrawerState(!isDrawerOpen);
+
+        if (drawerToggle && mobileDrawer) {
+            drawerToggle.addEventListener('click', toggleDrawer);
+        }
+
+        // Hacer click en el indicador flotante para abrir/cerrar drawer
+        if (statsIndicator) {
+            statsIndicator.addEventListener('click', () => {
+                toggleDrawer();
+            });
+        }
+    };
+
+    document.addEventListener('astro:page-load', setupButton);
+</script>
+
+<style>
+    .animate-spin-slow { animation: spin 10s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+</style>
